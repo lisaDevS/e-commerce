@@ -1,0 +1,119 @@
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+
+  .dashboard-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+  }
+
+  /* Ligne horizontale */
+  .dashboard-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* Cartes */
+  .card {
+    flex: 1;
+    min-width: 220px;
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .card i {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .card-value {
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  /* Couleurs */
+  .bg-primary { background: linear-gradient(45deg, #007bff, #0056b3); }
+  .bg-success { background: linear-gradient(45deg, #28a745, #1e7e34); }
+  .bg-warning { background: linear-gradient(45deg, #ffc107, #d39e00); color: #333; }
+  .bg-danger  { background: linear-gradient(45deg, #dc3545, #a71d2a); }
+
+  /* Bouton retour */
+  .btn-back {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .btn-back:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #0056b3, #003f88);
+  }
+
+  .btn-container {
+    text-align: center;
+  }
+</style>
+
+<div class="container mt-5">
+  <h2 class="dashboard-title">📊 Admin Dashboard</h2>
+
+  <div class="dashboard-row">
+    
+    <div class="card bg-primary">
+      <i class="fas fa-box"></i>
+      <div class="card-title">Produits</div>
+      <div class="card-value">{{ produits_count }}</div>
+    </div>
+
+    <div class="card bg-success">
+      <i class="fas fa-shopping-cart"></i>
+      <div class="card-title">Commandes en attente</div>
+      <div class="card-value">{{ commandes_encours }}</div>
+    </div>
+
+    <div class="card bg-warning">
+      <i class="fas fa-users"></i>
+      <div class="card-title">Clients</div>
+      <div class="card-value">{{ clients_count }}</div>
+    </div>
+
+    <div class="card bg-danger">
+      <i class="fas fa-credit-card"></i>
+      <div class="card-title">Paiements en attente</div>
+      <div class="card-value">{{ paiements_en_attente_count }}</div>
+    </div>
+
+  </div>
+
+  <div class="btn-container">
+    <a href="{% url 'liste_produits' %}" class="btn-back">
+      ⬅ Retour
+    </a>
+  </div>
+</div>

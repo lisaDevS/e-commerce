@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Commandes</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .en_attente {
+            background: orange;
+        }
+
+        .validee {
+            background: green;
+        }
+
+        .refusee {
+            background: red;
+        }
+
+        .produits {
+            font-size: 14px;
+        }
+
+        .quantite {
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+        }
+
+        .btn-valider {
+            background: green;
+        }
+
+        .btn-refuser {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h2>📦 Gestion des commandes</h2>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Produits</th>
+            <th>Quantités</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for commande in commandes %}
+        <tr>
+            <td>#{{ commande.id }}</td>
+
+            <td>{{ commande.client }}</td>
+
+            <td class="produits">
+                {% for ligne in commande.lignes.all %}
+                    {{ ligne.produit.nom }} <br>
+                {% endfor %}
+            </td>
+
+            <td class="quantite">
+                {% for ligne in commande.lignes.all %}
+                    {{ ligne.quantite }} <br>
+                {% endfor %}
+            </td>
+
+            <td>
+                <span class="badge {{ commande.statut }}">
+                    {{ commande.statut }}
+                </span>
+            </td>
+
+            <td>{{ commande.date|date:"d M Y H:i" }}</td>
+
+            <td>
+                <a href="{% url 'valider_commande' commande.id %}">
+                    <button class="btn btn-valider">✔</button>
+                </a>
+
+                <a href="{% url 'refuser_commande' commande.id %}">
+                    <button class="btn btn-refuser">✖</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    
+
+</div> <br>
+
+<a href="{% url 'liste_produits' %}" class="btn btn-outline-primary" style="color:black; border: black;">⬅️ Retour</a>
+</body>
+</html>

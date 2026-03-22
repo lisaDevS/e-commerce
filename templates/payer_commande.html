@@ -1,0 +1,28 @@
+{% extends "base_client.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">💳 Paiement de la commande #{{ commande.id }}</h2>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p><strong>Total à payer :</strong> <span class="text-success">{{ commande.total }} $</span></p>
+      <p><strong>Statut du paiement :</strong> 
+        <span class="badge bg-warning">{{ paiement.statut }}</span>
+      </p>
+
+      <hr>
+      <h5>Choisissez votre mode de paiement :</h5>
+      <div class="d-flex gap-2 mt-3">
+        <a href="#" class="btn btn-primary">💳 Carte bancaire</a>
+        <a href="#" class="btn btn-info">📱 Mobile Money</a>
+        <a href="#" class="btn btn-dark">💲 PayPal</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <a href="{% url 'mes_commandes' %}" class="btn btn-outline-secondary">⬅️ Retour à mes commandes</a>
+  </div>
+</div>
+{% endblock %}

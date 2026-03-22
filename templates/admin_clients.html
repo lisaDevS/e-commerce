@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "base_admin.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">👤 Clients</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+{% for client in clients %}
+<tr>
+    <td>{{ client.user.username }}</td>
+    <td>{{ client.user.email }}</td>
+    <td>{{ client.user.date_joined }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<a href="{% url 'liste_produits' %}" class="btn btn-outline-primary">⬅️ Retour</a>
+
+{% endblock %}
+
+
+</body>
+</html>

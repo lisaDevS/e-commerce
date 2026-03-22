@@ -1,0 +1,128 @@
+<style>
+  body {
+    background-color: #f5f7fa;
+  }
+
+  h2 {
+    font-weight: bold;
+    color: #333;
+  }
+
+  /* Table */
+  .custom-table {
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .custom-table thead {
+    background: linear-gradient(45deg, #212529, #343a40);
+    color: white;
+  }
+
+  .custom-table th {
+    border: none;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .custom-table td {
+    text-align: center;
+    padding: 15px;
+  }
+
+  .custom-table tbody tr {
+    transition: 0.3s;
+  }
+
+  .custom-table tbody tr:hover {
+    background-color: #eef1f5;
+    transform: scale(1.01);
+  }
+
+  /* Montant */
+  .amount {
+    font-weight: bold;
+    color: #28a745;
+    font-size: 16px;
+  }
+
+  /* Badges */
+  .badge {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 20px;
+  }
+
+  /* Bouton retour */
+  .btn-back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .btn-back:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #0056b3, #003f88);
+  }
+</style>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">💳 Mes paiements</h2>
+
+  <div class="table-responsive shadow-sm custom-table">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Montant</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for paiement in paiements %}
+        <tr>
+          <td><strong>#{{ paiement.id }}</strong></td>
+          <td>{{ paiement.date }}</td>
+
+          <td class="amount">{{ paiement.montant }} $</td>
+
+          <td>
+            {% if paiement.statut == "validée" %}
+              <span class="badge bg-success">✔ Validé</span>
+            {% elif paiement.statut == "refusée" %}
+              <span class="badge bg-danger">✖ Refusé</span>
+            {% elif paiement.statut == "en_attente" %}
+              <span class="badge bg-warning text-dark">⏳ En attente</span>
+            {% else %}
+              <span class="badge bg-info">ℹ Info</span>
+            {% endif %}
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            💸 Aucun paiement trouvé
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center">
+    <a href="{% url 'produit_client' %}" class="btn-back">
+      ⬅ Retour à la boutique
+    </a>
+  </div>
+</div>

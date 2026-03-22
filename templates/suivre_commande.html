@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suivre_commande</title>
+</head>
+<body>
+    {% extends "commerce/base_client.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Passer une commande</h2>
+
+    <form method="POST" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="nom_client" class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="nom_client" name="nom_client" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="adresse" class="form-label">Adresse de livraison</label>
+            <textarea class="form-control" id="adresse" name="adresse" rows="3" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="produit_id" class="form-label">Produit</label>
+            <select class="form-select" id="produit_id" name="produit_id" required>
+                <option value="">-- Sélectionnez un produit --</option>
+                {% for produit in produits %}
+                    <option value="{{ produit.id }}">{{ produit.nom }} - {{ produit.prix }} $</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Commander</button>
+    </form>
+</div>
+{% endblock %}
+</body>
+</html>

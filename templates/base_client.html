@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Boutique</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Style perso -->
+    <style>
+        body {
+            background-color: #f5f6fa;
+        }
+
+        .navbar {
+            background: #111827;
+        }
+
+        .navbar-brand {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #ddd !important;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+        }
+
+        .btn-custom {
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #111827;
+            color: white;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'liste_produits' %}">
+            🛍️ Ma Boutique
+        </a>
+
+        <div>
+            <!-- Boutons client -->
+            <a href="{% url 'voir_panier' %}" class="btn btn-outline-light btn-sm me-2">
+                🛒 Panier
+            </a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'mes_commandes' %}" class="btn btn-info btn-sm me-2">
+                    📦 Mes commandes
+                </a>
+
+                <a href="{% url 'mes_paiements' %}" class="btn btn-success btn-sm me-2">
+                    💳 Mes paiements
+                </a>
+
+                <span class="text-white me-2">
+                    👤 {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm btn-custom">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary btn-sm btn-custom me-2">
+                    Login
+                </a>
+
+                <a href="{% url 'signup' %}" class="btn btn-success btn-sm btn-custom">
+                    Signup
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- 🔽 CONTENU -->
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- 🔻 FOOTER -->
+<div class="footer">
+    © 2026 Ma Boutique - Tous droits réservés
+</div>
+
+</body>
+</html>

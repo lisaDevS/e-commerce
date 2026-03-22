@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>detail_produit</title>
+</head>
+<body>
+    {% extends 'base.html' %} 
+{% block title %}Nos Produits{% endblock %} 
+{% block content %} 
+<h1 class="mb-4">Nos Produits</h1> 
+<div class="row"> 
+  {% for produit in produits %} 
+    <div class="col-md-4"> 
+      <div class="card mb-4 shadow-sm"> 
+        {% if produit.image %} 
+          <img src="{{ produit.image.url }}" class="card-img-top" alt="{{ produit.nom }}"> 
+        {% endif %} 
+        <div class="card-body"> 
+          <h5 class="card-title">{{ produit.nom }}</h5> 
+          <p class="card-text">{{ produit.description|truncatewords:20 }}</p> 
+          <p class="text-primary fw-bold">{{ produit.prix }} $</p> 
+          <a href="{% url 'detail_produit' produit.id %}" class="btn btn-sm 
+btn-outline-primary">Voir détails</a> 
+        </div> 
+      </div> 
+    </div>
+    {% endfor %} 
+</div> 
+{% endblock %}
+</body>
+</html>

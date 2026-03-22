@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Commande confirmée</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            padding: 50px;
+            background: #f4f4f4;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        h1 {
+            color: green;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>✅ Commande envoyée</h1>
+        <p>Votre commande est en attente de validation par l'admin.</p>
+
+        <a href="{% url 'produit_client' %}" class="btn btn-outline-primary">⬅️ Retour à la boutique</a>
+    </div>
+</body>
+</html>

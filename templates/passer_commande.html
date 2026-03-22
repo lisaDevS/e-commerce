@@ -1,0 +1,22 @@
+{% extends "base_client.html" %}
+
+{% block content %}
+
+<h2>📦 Mes commandes</h2>
+
+{% for commande in commandes %}
+<div class="card p-3 mb-2">
+    <strong>{{ commande.produit.nom }}</strong><br>
+
+    Statut :
+    {% if commande.statut == "en_attente" %}
+        ⏳ En attente
+    {% elif commande.statut == "validee" %}
+        ✅ Validée
+    {% elif commande.statut == "annulee" %}
+        ❌ Annulée
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}
